@@ -18,7 +18,7 @@ const ABOUT =
   'Making code run isn’t the only thing I’m good at - I can also run a half marathon under 1h20. Whether it’s spending my days out on the trail or my nights in front of a computer, there’s one thing I’m sure of: I am on the right track.';
 
 const PERSONAL_BESTS = [
-  ['1500m', '4:32'],
+  ['1500m', '4:22'],
   ['5K', '16:34'],
   ['10K', '37:14'],
   ['Half marathon', '1:19:29'],
