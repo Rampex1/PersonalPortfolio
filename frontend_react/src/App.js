@@ -3,6 +3,7 @@ import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiFileText } from 'react-
 
 import resume from './assets/resume.pdf';
 import cleartillImg from './assets/cleartill.png';
+import runningImg from './assets/running.png';
 import polymarketImg from './assets/polymarket.png';
 import arucoPaperImg from './assets/aruco-paper.png';
 import stripeLogo from './assets/logos/stripe.png';
@@ -90,6 +91,14 @@ const PROJECTS = [
     href: 'https://cleartill.onrender.com',
     source: 'https://github.com/Rampex1/cleartill',
     img: cleartillImg,
+  },
+  {
+    title: 'Running Portfolio',
+    description:
+      'Self-updating site of my running, synced hourly from my watch. A classifier I trained on 703 of my labelled runs tags each workout easy, threshold or interval at 88% accuracy, race predictions come from a curve fitted to my own best efforts, and Claude turns my coach\u2019s plans into a training calendar.',
+    href: 'https://rampex1.github.io/running-portfolio/',
+    source: 'https://github.com/Rampex1/running-portfolio',
+    img: runningImg,
   },
   {
     title: 'Polymarket Bot',
