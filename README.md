@@ -1,28 +1,32 @@
-# Personal Portfolio
+<p align="center"><img src="logo.svg" width="96" alt="Personal Portfolio logo"></p>
 
-My single-page portfolio at [david-zhou-portfolio.netlify.app](https://david-zhou-portfolio.netlify.app): who I am, my experience (Stripe, AWS, StreamingFast, the National Research Council), my running PRs, a publication, and a link to the live dashboard of everything I'm building.
+<h1 align="center">Personal Portfolio</h1>
+
+<p align="center">David Zhou's personal website: a software engineer's experience, projects and race times on one page.</p>
+
+<p align="center"><a href="https://david-zhou-portfolio.netlify.app"><b>Visit the site →</b></a></p>
+
+## What it is
+
+A single-page portfolio for recruiters and hiring managers who have about a minute to decide. It shows who I am, where I've worked and what I shipped there, in the same words as my resume, so the important numbers are easy to spot.
 
 ## What's on it
 
-- **About:** a short intro and my race times (1500m, 5K, 10K, half marathon).
-- **Experience:** each internship with its impact numbers, mirroring my resume.
-- **Projects:** one link to my [workspace dashboard](https://rampex1.github.io/workspace/), which lists every project with its activity, status and docs, updated from my machine every few minutes.
+- **About:** a short intro and my running times (1500m, 5K, 10K, half marathon).
+- **Experience:** each internship (Stripe, AWS, StreamingFast, the National Research Council) with its results, mirroring my resume.
+- **Projects:** a link to my [workspace dashboard](https://rampex1.github.io/workspace/), which lists every project I'm building with its activity and status.
 - **Publications:** the ArUco multi-camera tracking paper (NRC and Queen's University, 2024).
-- **Resume:** the PDF, linked from the sidebar.
+- **Resume:** the PDF, one click from the sidebar, along with GitHub, LinkedIn and email.
 
-## Stack
+## Screenshots
 
-React (Create React App) with SCSS, in `frontend_react/`. All content is static in `frontend_react/src/App.js`, and the resume lives at `frontend_react/src/assets/resume.pdf`.
+<p>
+  <img src="docs/screenshots/desktop.png" width="72%" alt="The portfolio on a laptop: name and intro on the left, race times and experience on the right">
+  <img src="docs/screenshots/phone.png" width="24%" alt="The portfolio on a phone">
+</p>
 
-## Run it
+Built with React.
 
-```sh
-cd frontend_react
-npm install
-npm start        # http://localhost:3000
-npm run build    # production build in frontend_react/build
-```
+---
 
-## Deploy
-
-Netlify builds `frontend_react` with `npm run build` and serves `build/`. A push to `main` triggers the build through a webhook.
+**For developers:** setup, build and deployment are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
