@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiFileText } from 'react-icons/fi';
 
 import resume from './assets/resume.pdf';
-import cleartillImg from './assets/cleartill.png';
-import runningImg from './assets/running.png';
-import polymarketImg from './assets/polymarket.png';
+import workspaceImg from './assets/workspace.png';
 import arucoPaperImg from './assets/aruco-paper.png';
 import stripeLogo from './assets/logos/stripe.png';
 import awsLogo from './assets/logos/aws.png';
@@ -85,27 +83,12 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    title: 'Cleartill',
+    title: 'Workspace: everything I\u2019m building',
     description:
-      'Payments platform, live: card API, hosted checkout, merchant dashboard and Python SDK on a double-entry ledger that Postgres keeps balanced, with concurrency-safe refunds and payouts and 1,087 tests.',
-    href: 'https://cleartill.onrender.com',
-    source: 'https://github.com/Rampex1/cleartill',
-    img: cleartillImg,
-  },
-  {
-    title: 'Running Portfolio',
-    description:
-      'Self-updating site of my running, synced hourly from my watch. A classifier I trained on 703 of my labelled runs tags each workout easy, threshold or interval at 88% accuracy, race predictions come from a curve fitted to my own best efforts, and Claude turns my coach\u2019s plans into a training calendar.',
-    href: 'https://rampex1.github.io/running-portfolio/',
-    source: 'https://github.com/Rampex1/running-portfolio',
-    img: runningImg,
-  },
-  {
-    title: 'Polymarket Bot',
-    description:
-      'Autonomous prediction-market trader: 15% realized profit, screening 500,000+ real trades a day with per-algorithm worker isolation.',
-    href: 'https://github.com/Rampex1/Polymarket',
-    img: polymarketImg,
+      'All my projects in one place: a live dashboard of my public GitHub repos, with each one\u2019s commit activity, status, docs and CI. It republishes itself from my machine every few minutes, so it shows what I\u2019m working on right now.',
+    href: 'https://rampex1.github.io/workspace/',
+    source: 'https://github.com/Rampex1/workspace',
+    img: workspaceImg,
   },
 ];
 
