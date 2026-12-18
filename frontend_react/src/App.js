@@ -83,26 +83,46 @@ const EXPERIENCE = [
 // Projects live on the workspace dashboard; this section is the way in.
 const PROJECTS_URL = 'https://rampex1.github.io/workspace/';
 
-// An LED panel in the dashboard's neon colours, a nod to its activity map. '.' is an unlit cell.
-const LED = { c: '#00e5ff', v: '#b178ff', p: '#ff2bd6', a: '#ffb000', g: '#39ff88', b: '#5c9dff', r: '#ff4d6d' };
-const PANEL = ['..c.v..p', '.cc.vv.p', 'a.cg.vbp', 'aa.g.b.r', '.a.rgb.c'];
+// A neon drawing of the dashboard: a window of project cards, each with its icon, text and activity bars.
+const CARDS = [
+  { x: 10, color: '#00e5ff', bars: [4, 9, 6, 14, 10] },
+  { x: 58, color: '#b178ff', bars: [8, 5, 12, 7, 15] },
+  { x: 106, color: '#ff2bd6', bars: [12, 6, 9, 4, 11] },
+];
+
+const DashboardArt = () => (
+  <svg className="projects-link-art" viewBox="0 0 156 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="led-edge" x1="0" x2="1">
+        <stop offset="0" stopColor="#ff2e4d" /><stop offset=".2" stopColor="#ff8a00" /><stop offset=".4" stopColor="#ffe600" />
+        <stop offset=".55" stopColor="#39ff88" /><stop offset=".7" stopColor="#00e5ff" /><stop offset=".85" stopColor="#6a5cff" /><stop offset="1" stopColor="#ff2bd6" />
+      </linearGradient>
+      <filter id="led-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="1.6" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+    <rect x="1" y="1" width="154" height="98" rx="10" fill="#08080c" stroke="url(#led-edge)" strokeWidth="2" filter="url(#led-glow)" />
+    <circle cx="10" cy="10" r="2" fill="#ff5f57" /><circle cx="17" cy="10" r="2" fill="#febc2e" /><circle cx="24" cy="10" r="2" fill="#28c840" />
+    {CARDS.map(({ x, color, bars }) => (
+      <g key={x}>
+        <rect x={x} y="22" width="40" height="66" rx="6" fill="#0b0b12" stroke={color} strokeWidth="1.5" filter="url(#led-glow)" />
+        <rect x={x + 6} y="28" width="9" height="9" rx="2.5" fill={color} />
+        <rect x={x + 18} y="29" width="16" height="3" rx="1.5" fill="#c8cbe0" />
+        <rect x={x + 18} y="34" width="10" height="2.5" rx="1.25" fill="#4a4a5e" />
+        <rect x={x + 6} y="43" width="28" height="2.5" rx="1.25" fill="#4a4a5e" />
+        <rect x={x + 6} y="48" width="20" height="2.5" rx="1.25" fill="#4a4a5e" />
+        {bars.map((h, i) => (
+          <rect key={i} x={x + 6 + i * 6} y={82 - h} width="4" height={h} rx="1" fill={color} opacity={0.45 + h / 30} />
+        ))}
+      </g>
+    ))}
+  </svg>
+);
 
 const ProjectsLink = () => (
   <a className="projects-link" href={PROJECTS_URL} target="_blank" rel="noreferrer">
-    <svg className="projects-link-art" viewBox="0 0 156 96" aria-hidden="true">
-      <defs>
-        <filter id="led-glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.4" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      {PANEL.flatMap((row, y) =>
-        [...row].map((k, x) => (
-          <rect key={`${x}-${y}`} x={x * 20} y={y * 20} width="16" height="16" rx="4"
-            fill={LED[k] || '#1c1c26'} filter={LED[k] ? 'url(#led-glow)' : undefined} />
-        ))
-      )}
-    </svg>
+    <DashboardArt />
     <span className="projects-link-text">
       <span className="projects-link-live"><i /> Live</span>
       <strong>See everything I’m building <FiArrowUpRight aria-hidden="true" /></strong>
