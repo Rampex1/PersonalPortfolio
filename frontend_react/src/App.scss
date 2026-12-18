@@ -380,3 +380,64 @@ h3 {
   font-size: 0.875rem;
   strong { color: var(--ink); font-weight: 600; }
 }
+
+/* The way into the projects: a pitch-black LED panel in the workspace dashboard's neon. */
+.projects-link {
+  --led: linear-gradient(90deg, #ff2e4d, #ff8a00, #ffe600, #39ff88, #00e5ff, #6a5cff, #ff2bd6, #ff2e4d);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 1.75rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: linear-gradient(#040406, #040406) padding-box, var(--led) border-box;
+  color: #f3f4ff;
+  text-decoration: none;
+
+  @media (min-width: 640px) { grid-template-columns: 9.75rem 1fr; }
+
+  /* the strip's halo, behind an opaque fill */
+  &::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--led); filter: blur(14px); opacity: 0.35; z-index: -2; transition: opacity 0.3s; }
+  &::after { content: ""; position: absolute; inset: 0; border-radius: 12px; background: #040406; z-index: -1; }
+  &:hover::before, &:focus-visible::before { opacity: 0.65; }
+  &:focus-visible { outline: 2px solid #00e5ff; outline-offset: 4px; }
+}
+
+.projects-link-art {
+  width: 9.75rem;
+  height: auto;
+  transition: filter 0.3s;
+  .projects-link:hover & { filter: brightness(1.25) saturate(1.1); }
+}
+
+.projects-link-text {
+  display: grid;
+  gap: 0.35rem;
+
+  strong {
+    font-size: 1.125rem;
+    font-weight: 600;
+    svg { vertical-align: -0.1em; color: #00e5ff; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  }
+  .projects-link:hover & strong svg { transform: translate(2px, -2px); }
+  > span:last-child { color: #bcc0d4; font-size: 0.9375rem; }
+}
+
+.projects-link-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #39ff88;
+
+  i { width: 7px; height: 7px; border-radius: 50%; background: #39ff88; box-shadow: 0 0 8px #39ff88; animation: live-pulse 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { i { animation: none; } }
+}
+
+@keyframes live-pulse { 50% { opacity: 0.35; box-shadow: 0 0 2px #39ff88; } }

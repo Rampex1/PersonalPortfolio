@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiFileText } from 'react-icons/fi';
 
 import resume from './assets/resume.pdf';
-import workspaceImg from './assets/workspace.png';
 import arucoPaperImg from './assets/aruco-paper.png';
 import stripeLogo from './assets/logos/stripe.png';
 import awsLogo from './assets/logos/aws.png';
@@ -81,16 +80,36 @@ const EXPERIENCE = [
   },
 ];
 
-const PROJECTS = [
-  {
-    title: 'Workspace: everything I\u2019m building',
-    description:
-      'All my projects in one place: a live dashboard of my public GitHub repos, with each one\u2019s commit activity, status, docs and CI. It republishes itself from my machine every few minutes, so it shows what I\u2019m working on right now.',
-    href: 'https://rampex1.github.io/workspace/',
-    source: 'https://github.com/Rampex1/workspace',
-    img: workspaceImg,
-  },
-];
+// Projects live on the workspace dashboard; this section is the way in.
+const PROJECTS_URL = 'https://rampex1.github.io/workspace/';
+
+// An LED panel in the dashboard's neon colours, a nod to its activity map. '.' is an unlit cell.
+const LED = { c: '#00e5ff', v: '#b178ff', p: '#ff2bd6', a: '#ffb000', g: '#39ff88', b: '#5c9dff', r: '#ff4d6d' };
+const PANEL = ['..c.v..p', '.cc.vv.p', 'a.cg.vbp', 'aa.g.b.r', '.a.rgb.c'];
+
+const ProjectsLink = () => (
+  <a className="projects-link" href={PROJECTS_URL} target="_blank" rel="noreferrer">
+    <svg className="projects-link-art" viewBox="0 0 156 96" aria-hidden="true">
+      <defs>
+        <filter id="led-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.4" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      {PANEL.flatMap((row, y) =>
+        [...row].map((k, x) => (
+          <rect key={`${x}-${y}`} x={x * 20} y={y * 20} width="16" height="16" rx="4"
+            fill={LED[k] || '#1c1c26'} filter={LED[k] ? 'url(#led-glow)' : undefined} />
+        ))
+      )}
+    </svg>
+    <span className="projects-link-text">
+      <span className="projects-link-live"><i /> Live</span>
+      <strong>See everything I’m building <FiArrowUpRight aria-hidden="true" /></strong>
+      <span>Every project in one place, updated from my machine every few minutes: what each one is, how active it is and what I’m working on right now.</span>
+    </span>
+  </a>
+);
 
 const PUBLICATIONS = [
   {
@@ -164,29 +183,6 @@ const Experience = () => (
       );
     })}
   </ol>
-);
-
-const Projects = () => (
-  <ul className="projects">
-    {PROJECTS.map((p) => (
-      <li className="project" key={p.title}>
-        <img src={p.img} alt="" loading="lazy" width="120" height="80" />
-        <div>
-          <h3>
-            <a href={p.href} target="_blank" rel="noreferrer">
-              {p.title} <FiArrowUpRight aria-hidden="true" />
-            </a>
-          </h3>
-          <p>{emphasize(p.description)}</p>
-          {p.source && (
-            <a className="project-source" href={p.source} target="_blank" rel="noreferrer">
-              <FiGithub aria-hidden="true" /> Source
-            </a>
-          )}
-        </div>
-      </li>
-    ))}
-  </ul>
 );
 
 const Publications = () => (
@@ -283,7 +279,7 @@ const App = () => {
 
         <section id="projects" aria-label="Projects">
           <h2>Projects</h2>
-          <Projects />
+          <ProjectsLink />
           <a className="arrow-link" href="https://github.com/Rampex1?tab=repositories" target="_blank" rel="noreferrer">
             All projects on GitHub <FiArrowUpRight aria-hidden="true" />
           </a>
